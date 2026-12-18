@@ -1,0 +1,8 @@
+STATEMENT OF WORK NO. 2 — CORE LEDGER POSTING ENGINE
+Effective Date: 2026-05-15
+Parties: Apex Cloud Systems LLC ("Customer") and Northstar Data Solutions, Inc. ("Vendor")
+
+Section 2.1 Core Specification: Vendor shall deliver a double-entry ledger posting module capable of processing 5,000 transactions per second with zero balance drift across batch reconciliations.
+Section 4.2 Milestone 2 Schedule: Time is of the essence. Vendor shall deliver the Milestone 2 UAT build on or before October 15, 2026 against a refundable Milestone 2 deposit of $140,000.
+Section 9.3 Change Control: No modification to scope, protocol, or delivery dates shall bind either party unless executed in a written Change Order signed by authorized officers of both parties.
+Section 12.2 Termination for Uncured Breach: If Milestone 2 fails UAT and Vendor fails to cure all Severity-1 defects within 15 calendar days after written notice, Customer may terminate for cause and recover all Milestone 2 fees paid.

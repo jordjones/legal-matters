@@ -1,0 +1,57 @@
+schema_version: "2.1"
+kind: bilateral_workflow
+id: WF1
+name: review-and-redline
+tier: 1
+description: "Fast bilateral review of an inbound form, questionnaire, waiver, contract, lease, or notice against profile/ and case_files/ with Okafor trap veto and clean redlines or field-by-field answers."
+requires_matter: false
+prepare_and_hold: true
+receipt_required: true
+aliases:
+  - review
+  - form-review
+modes:
+  - form
+  - contract
+  - notice
+default_mode: contract
+roster:
+  starters:
+    - torres
+    - librarian
+    - vasquez
+    - okafor
+    - principal-voice
+  bench_substitutes:
+    vasquez:
+      - nadia-al-mansoor
+      - arthur-vance
+    principal-voice:
+      - claire-donovan
+memory_hooks:
+  reads:
+    - profile/principal.md
+    - matters/<matter>/matter_state.md
+    - matters/<matter>/memory/agent_notes.md
+  writes:
+    - matters/<matter>/memory/debate_log.md
+    - matters/<matter>/memory/agent_notes.md
+    - matters/<matter>/memory/review_queue.md
+stages:
+  - node_id: WF1_TRIAGE
+    seats: [torres, librarian]
+    cold_read: false
+    sees: [target_document, profile, matter_state, evidence_ledger]
+    outputs: [triage_diff_table]
+  - node_id: WF1_TRAP
+    seats: [okafor, vasquez]
+    cold_read: true
+    veto_seats: [okafor]
+    sees: [target_document, triage_diff_table, quality_standards]
+    outputs: [trap_and_veto_report]
+  - node_id: WF1_REDLINE
+    seats: [vasquez, principal-voice]
+    cold_read: false
+    cli_gates: [lib/style-gate.js]
+    sees: [target_document, trap_and_veto_report, legal_writing_standard]
+    outputs: [candidate_redline_or_answers]

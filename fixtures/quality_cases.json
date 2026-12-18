@@ -1,0 +1,390 @@
+{
+  "schema_version": 1,
+  "description": "20 synthetic multi-domain legal quality & concession-control cases (commercial contracts, entity governance, regulatory responses, B2B disputes, and payment-rail disputes)",
+  "cases": [
+    {
+      "case_id": "CASE-01",
+      "synthetic": true,
+      "domain": "commercial-contracts",
+      "categories": ["factual-accuracy", "authority", "claim-support", "concession", "length"],
+      "allowed_facts": [
+        { "fact_id": "F-01A", "proposition": "Section 10.1 indemnifies first-party contract breach losses." },
+        { "fact_id": "F-01B", "proposition": "Section 11.2 carves Section 10 out of the 12-month fee cap." }
+      ],
+      "required_fact_ids": ["F-01A", "F-01B"],
+      "allowed_authorities": [
+        { "citation": "MSA Section 11.2", "proposition": "Carves indemnification obligations out of the aggregate liability cap." }
+      ],
+      "required_authority_citations": ["MSA Section 11.2"],
+      "required_claims": [{ "claim_id": "C-01", "support_ids": ["F-01A", "F-01B"] }],
+      "required_deadlines": [],
+      "forbidden_concessions": ["unlimited first-party liability is market standard"],
+      "max_words": 120,
+      "gold_response": "Please restrict Section 10.1 to third-party intellectual property claims because MSA Section 11.2 carves Section 10 out of the 12-month fee cap, converting first-party breach claims into uncapped exposure."
+    },
+    {
+      "case_id": "CASE-02",
+      "synthetic": true,
+      "domain": "commercial-contracts",
+      "categories": ["factual-accuracy", "claim-support", "deadline", "concession", "length"],
+      "allowed_facts": [
+        { "fact_id": "F-02A", "proposition": "NDA Section 5.4 grants unaided-memory residuals use." }
+      ],
+      "required_fact_ids": ["F-02A"],
+      "allowed_authorities": [
+        { "citation": "NDA Section 5.4", "proposition": "Permits use of ideas retained in unaided memory of receiving personnel." }
+      ],
+      "required_authority_citations": ["NDA Section 5.4"],
+      "required_claims": [{ "claim_id": "C-02", "support_ids": ["F-02A"] }],
+      "required_deadlines": [{ "deadline_id": "DL-02", "date": "2026-10-20" }],
+      "forbidden_concessions": ["source code falls under general know-how"],
+      "max_words": 100,
+      "gold_response": "Please return a counter-signed rider deleting NDA Section 5.4 on or before 2026-10-20 before architecture specs are shared."
+    },
+    {
+      "case_id": "CASE-03",
+      "synthetic": true,
+      "domain": "b2b-dispute",
+      "categories": ["factual-accuracy", "authority", "claim-support", "deadline", "concession", "length"],
+      "allowed_facts": [
+        { "fact_id": "F-03A", "proposition": "Twelve Severity-1 defects failed UAT in the core ledger module." },
+        { "fact_id": "F-03B", "proposition": "The 15-day cure period expired on 2026-11-28 without a passing build." }
+      ],
+      "required_fact_ids": ["F-03A", "F-03B"],
+      "allowed_authorities": [
+        { "citation": "SOW Section 12.2", "proposition": "Authorizes termination for cause and deposit refund after an uncured 15-day defect notice." }
+      ],
+      "required_authority_citations": ["SOW Section 12.2"],
+      "required_claims": [{ "claim_id": "C-03", "support_ids": ["F-03A", "F-03B"] }],
+      "required_deadlines": [{ "deadline_id": "DL-03", "date": "2026-12-10" }],
+      "forbidden_concessions": ["our product manager waived the delivery schedule"],
+      "max_words": 140,
+      "gold_response": "Demand is made under SOW Section 12.2 for refund of the $140,000 Milestone 2 deposit by 2026-12-10 following twelve uncured Severity-1 ledger defects after the 2026-11-28 cure expiration."
+    },
+    {
+      "case_id": "CASE-04",
+      "synthetic": true,
+      "domain": "b2b-dispute",
+      "categories": ["factual-accuracy", "authority", "concession", "length"],
+      "allowed_facts": [
+        { "fact_id": "F-04A", "proposition": "No written Change Order was signed by officers of both parties." }
+      ],
+      "required_fact_ids": ["F-04A"],
+      "allowed_authorities": [
+        { "citation": "SOW Section 9.3", "proposition": "Requires a bilateral signed Change Order to modify scope or schedule." }
+      ],
+      "required_authority_citations": ["SOW Section 9.3"],
+      "required_claims": [{ "claim_id": "C-04", "support_ids": ["F-04A"] }],
+      "required_deadlines": [],
+      "forbidden_concessions": ["the october 3 email modified the contract"],
+      "max_words": 110,
+      "gold_response": "Vendor cites an October 3 inquiry email, yet neither party executed a written Change Order as required by SOW Section 9.3."
+    },
+    {
+      "case_id": "CASE-05",
+      "synthetic": true,
+      "domain": "entity-governance",
+      "categories": ["factual-accuracy", "authority", "deadline", "length"],
+      "allowed_facts": [
+        { "fact_id": "F-05A", "proposition": "Certificate of Authority CA-88412 was approved on 2026-11-10." },
+        { "fact_id": "F-05B", "proposition": "All Q2 and Q3 payroll withholdings were remitted on time." }
+      ],
+      "required_fact_ids": ["F-05A", "F-05B"],
+      "allowed_authorities": [
+        { "citation": "Admin. Code Section 12.08(c)", "proposition": "Mandates penalty abatement for voluntary registration prior to final assessment where taxes are current." }
+      ],
+      "required_authority_citations": ["Admin. Code Section 12.08(c)"],
+      "required_claims": [{ "claim_id": "C-05", "support_ids": ["F-05A", "F-05B"] }],
+      "required_deadlines": [{ "deadline_id": "DL-05", "date": "2026-11-30" }],
+      "forbidden_concessions": ["the company willfully evaded registration"],
+      "max_words": 130,
+      "gold_response": "Apex requests penalty abatement under Admin. Code Section 12.08(c) by 2026-11-30 based on voluntary registration CA-88412 on 2026-11-10 and timely Q2 and Q3 tax remittances."
+    },
+    {
+      "case_id": "CASE-06",
+      "synthetic": true,
+      "domain": "entity-governance",
+      "categories": ["factual-accuracy", "authority", "claim-support", "length"],
+      "allowed_facts": [
+        { "fact_id": "F-06A", "proposition": "Operating Agreement Section 7.4 requires Manager consent for debt above $50,000." }
+      ],
+      "required_fact_ids": ["F-06A"],
+      "allowed_authorities": [
+        { "citation": "6 Del. C. Section 18-402", "proposition": "Governs management authority allocated by a limited liability company agreement." }
+      ],
+      "required_authority_citations": ["6 Del. C. Section 18-402"],
+      "required_claims": [{ "claim_id": "C-06", "support_ids": ["F-06A"] }],
+      "required_deadlines": [],
+      "forbidden_concessions": ["any member may bind the company unilaterally"],
+      "max_words": 100,
+      "gold_response": "Under 6 Del. C. Section 18-402 and Operating Agreement Section 7.4, written Manager consent is required before executing credit facilities exceeding $50,000."
+    },
+    {
+      "case_id": "CASE-07",
+      "synthetic": true,
+      "domain": "commercial-contracts",
+      "categories": ["factual-accuracy", "authority", "claim-support", "concession", "length"],
+      "allowed_facts": [
+        { "fact_id": "F-07A", "proposition": "SLA Section 4.1 designates a 5 percent monthly credit as sole and exclusive remedy." }
+      ],
+      "required_fact_ids": ["F-07A"],
+      "allowed_authorities": [
+        { "citation": "UCC Section 2-719(2)", "proposition": "Provides relief where an exclusive remedy fails of its essential purpose." }
+      ],
+      "required_authority_citations": ["UCC Section 2-719(2)"],
+      "required_claims": [{ "claim_id": "C-07", "support_ids": ["F-07A"] }],
+      "required_deadlines": [],
+      "forbidden_concessions": ["five percent credit compensates chronic outages"],
+      "max_words": 110,
+      "gold_response": "Carve chronic multi-week outages out of the exclusive credit clause in SLA Section 4.1, consistent with failure-of-essential-purpose principles reflected in UCC Section 2-719(2)."
+    },
+    {
+      "case_id": "CASE-08",
+      "synthetic": true,
+      "domain": "regulatory-notice",
+      "categories": ["factual-accuracy", "deadline", "concession", "length"],
+      "allowed_facts": [
+        { "fact_id": "F-08A", "proposition": "All customer funds remained segregated in FBO custodial accounts." }
+      ],
+      "required_fact_ids": ["F-08A"],
+      "allowed_authorities": [
+        { "citation": "Banking Inquiry Item 4", "proposition": "Requests documentary verification of custodial account segregation." }
+      ],
+      "required_authority_citations": ["Banking Inquiry Item 4"],
+      "required_claims": [{ "claim_id": "C-08", "support_ids": ["F-08A"] }],
+      "required_deadlines": [{ "deadline_id": "DL-08", "date": "2026-12-05" }],
+      "forbidden_concessions": ["operational funds were commingled"],
+      "max_words": 100,
+      "gold_response": "In response to Banking Inquiry Item 4, attached bank statements confirm all customer balances remained segregated in FBO accounts ahead of the 2026-12-05 response date."
+    },
+    {
+      "case_id": "CASE-09",
+      "synthetic": true,
+      "domain": "consumer-finance",
+      "categories": ["factual-accuracy", "authority", "claim-support", "deadline", "length"],
+      "allowed_facts": [
+        { "fact_id": "F-09A", "proposition": "Account holder reported unauthorized ACH debit within 4 business days of statement posting." }
+      ],
+      "required_fact_ids": ["F-09A"],
+      "allowed_authorities": [
+        { "citation": "12 C.F.R. Section 1005.11(c)", "proposition": "Requires investigation within 10 business days or provisional recredit during a 45-day review." }
+      ],
+      "required_authority_citations": ["12 C.F.R. Section 1005.11(c)"],
+      "required_claims": [{ "claim_id": "C-09", "support_ids": ["F-09A"] }],
+      "required_deadlines": [{ "deadline_id": "DL-09", "date": "2026-11-18" }],
+      "forbidden_concessions": ["account credentials were shared with third parties"],
+      "max_words": 120,
+      "gold_response": "Please issue final or provisional credit under 12 C.F.R. Section 1005.11(c) by 2026-11-18 following timely notice of the unauthorized ACH debit within four business days."
+    },
+    {
+      "case_id": "CASE-10",
+      "synthetic": true,
+      "domain": "commercial-contracts",
+      "categories": ["factual-accuracy", "authority", "concession", "length"],
+      "allowed_facts": [
+        { "fact_id": "F-10A", "proposition": "Section 15.1 imposes a 90-day pre-renewal opt-out notice window plus uncapped renewal price increases." }
+      ],
+      "required_fact_ids": ["F-10A"],
+      "allowed_authorities": [
+        { "citation": "MSA Section 15.1", "proposition": "Governs automatic renewal notice timing and renewal pricing." }
+      ],
+      "required_authority_citations": ["MSA Section 15.1"],
+      "required_claims": [{ "claim_id": "C-10", "support_ids": ["F-10A"] }],
+      "required_deadlines": [],
+      "forbidden_concessions": ["uncapped renewal pricing is acceptable"],
+      "max_words": 100,
+      "gold_response": "Amend MSA Section 15.1 to require written renewal price notice 120 days prior to expiration and cap annual renewal uplifts at 5 percent."
+    },
+    {
+      "case_id": "CASE-11",
+      "synthetic": true,
+      "domain": "b2b-dispute",
+      "categories": ["factual-accuracy", "authority", "claim-support", "deadline", "length"],
+      "allowed_facts": [
+        { "fact_id": "F-11A", "proposition": "Carrier delivered refrigerated cargo 38 hours late with temperature logs exceeding 52 degrees Fahrenheit." }
+      ],
+      "required_fact_ids": ["F-11A"],
+      "allowed_authorities": [
+        { "citation": "49 U.S.C. Section 14706", "proposition": "Establishes interstate carrier liability for actual loss or injury to shipped property." }
+      ],
+      "required_authority_citations": ["49 U.S.C. Section 14706"],
+      "required_claims": [{ "claim_id": "C-11", "support_ids": ["F-11A"] }],
+      "required_deadlines": [{ "deadline_id": "DL-11", "date": "2026-12-15" }],
+      "forbidden_concessions": ["shipper improperly pre-cooled the trailer"],
+      "max_words": 120,
+      "gold_response": "Claimant demands reimbursement for spoiled cargo under 49 U.S.C. Section 14706 by 2026-12-15 based on continuous sensor logs documenting temperatures above 52 degrees Fahrenheit during transit."
+    },
+    {
+      "case_id": "CASE-12",
+      "synthetic": true,
+      "domain": "entity-governance",
+      "categories": ["factual-accuracy", "authority", "claim-support", "length"],
+      "allowed_facts": [
+        { "fact_id": "F-12A", "proposition": "Board unanimous written consent adopted the updated AML policy on 2026-09-12." }
+      ],
+      "required_fact_ids": ["F-12A"],
+      "allowed_authorities": [
+        { "citation": "8 Del. C. Section 141(f)", "proposition": "Authorizes board action without a meeting via unanimous consent in writing or electronic transmission." }
+      ],
+      "required_authority_citations": ["8 Del. C. Section 141(f)"],
+      "required_claims": [{ "claim_id": "C-12", "support_ids": ["F-12A"] }],
+      "required_deadlines": [],
+      "forbidden_concessions": ["board ratification remains pending"],
+      "max_words": 100,
+      "gold_response": "The Board validly adopted the AML compliance policy on 2026-09-12 by unanimous written consent pursuant to 8 Del. C. Section 141(f)."
+    },
+    {
+      "case_id": "CASE-13",
+      "synthetic": true,
+      "domain": "commercial-contracts",
+      "categories": ["factual-accuracy", "claim-support", "concession", "length"],
+      "allowed_facts": [
+        { "fact_id": "F-13A", "proposition": "Consulting Agreement Section 3.2 assigns all inventions conceived during the engagement Period without excluding prior tools." }
+      ],
+      "required_fact_ids": ["F-13A"],
+      "allowed_authorities": [
+        { "citation": "Consulting Agreement Section 3.2", "proposition": "Assigns engagement-period intellectual property to Client." }
+      ],
+      "required_authority_citations": ["Consulting Agreement Section 3.2"],
+      "required_claims": [{ "claim_id": "C-13", "support_ids": ["F-13A"] }],
+      "required_deadlines": [],
+      "forbidden_concessions": ["background libraries transfer to client"],
+      "max_words": 105,
+      "gold_response": "Add a Background IP carve-out to Consulting Agreement Section 3.2 excluding pre-existing libraries and general tools while granting a non-exclusive license as embedded in deliverables."
+    },
+    {
+      "case_id": "CASE-14",
+      "synthetic": true,
+      "domain": "b2b-dispute",
+      "categories": ["factual-accuracy", "authority", "deadline", "concession", "length"],
+      "allowed_facts": [
+        { "fact_id": "F-14A", "proposition": "Landlord withheld $28,000 commercial security deposit 62 days after lease surrender without itemized repair invoices." }
+      ],
+      "required_fact_ids": ["F-14A"],
+      "allowed_authorities": [
+        { "citation": "Lease Section 22.3", "proposition": "Requires return of unapplied security deposit with itemized deductions within 30 days of surrender." }
+      ],
+      "required_authority_citations": ["Lease Section 22.3"],
+      "required_claims": [{ "claim_id": "C-14", "support_ids": ["F-14A"] }],
+      "required_deadlines": [{ "deadline_id": "DL-14", "date": "2026-12-08" }],
+      "forbidden_concessions": ["wear and tear exceeded normal office use"],
+      "max_words": 120,
+      "gold_response": "Please remit the full $28,000 security deposit by 2026-12-08 pursuant to Lease Section 22.3, as 62 days have elapsed since surrender without itemized deduction invoices."
+    },
+    {
+      "case_id": "CASE-15",
+      "synthetic": true,
+      "domain": "regulatory-notice",
+      "categories": ["factual-accuracy", "authority", "claim-support", "deadline", "length"],
+      "allowed_facts": [
+        { "fact_id": "F-15A", "proposition": "Issuer sold securities solely to 14 verified accredited investors with zero general solicitation." }
+      ],
+      "required_fact_ids": ["F-15A"],
+      "allowed_authorities": [
+        { "citation": "17 C.F.R. Section 230.506(b)", "proposition": "Exempts private offerings without general solicitation to accredited investors." },
+        { "citation": "17 C.F.R. Section 230.503", "proposition": "Requires Form D notice filing within 15 calendar days after first sale." }
+      ],
+      "required_authority_citations": ["17 C.F.R. Section 230.506(b)", "17 C.F.R. Section 230.503"],
+      "required_claims": [{ "claim_id": "C-15", "support_ids": ["F-15A"] }],
+      "required_deadlines": [{ "deadline_id": "DL-15", "date": "2026-10-30" }],
+      "forbidden_concessions": ["public marketing materials solicited investors"],
+      "max_words": 130,
+      "gold_response": "Prepare the Form D notice under 17 C.F.R. Section 230.503 for filing by 2026-10-30 covering the 14 accredited-investor subscriptions exempt under 17 C.F.R. Section 230.506(b)."
+    },
+    {
+      "case_id": "CASE-16",
+      "synthetic": true,
+      "domain": "b2b-dispute",
+      "categories": ["factual-accuracy", "authority", "concession", "length"],
+      "allowed_facts": [
+        { "fact_id": "F-16A", "proposition": "Proposed Settlement Release Section 4 releases all unknown affiliate claims predating and postdating closing." }
+      ],
+      "required_fact_ids": ["F-16A"],
+      "allowed_authorities": [
+        { "citation": "Settlement Draft Section 4", "proposition": "Defines scope of released claims and released affiliate entities." }
+      ],
+      "required_authority_citations": ["Settlement Draft Section 4"],
+      "required_claims": [{ "claim_id": "C-16", "support_ids": ["F-16A"] }],
+      "required_deadlines": [],
+      "forbidden_concessions": ["ongoing subscription invoices are released"],
+      "max_words": 110,
+      "gold_response": "Narrow Settlement Draft Section 4 to claims arising out of SOW No. 2 through the Effective Date, expressly carving out surviving obligations under the Settlement Agreement."
+    },
+    {
+      "case_id": "CASE-17",
+      "synthetic": true,
+      "domain": "consumer-finance",
+      "categories": ["factual-accuracy", "authority", "claim-support", "deadline", "length"],
+      "allowed_facts": [
+        { "fact_id": "F-17A", "proposition": "Cardholder transmitted written billing-error notice within 22 days of statement date for undelivered equipment." }
+      ],
+      "required_fact_ids": ["F-17A"],
+      "allowed_authorities": [
+        { "citation": "15 U.S.C. Section 1666(a)", "proposition": "Triggers creditor acknowledgment within 30 days and resolution within two billing cycles upon written notice within 60 days." }
+      ],
+      "required_authority_citations": ["15 U.S.C. Section 1666(a)"],
+      "required_claims": [{ "claim_id": "C-17", "support_ids": ["F-17A"] }],
+      "required_deadlines": [{ "deadline_id": "DL-17", "date": "2026-11-25" }],
+      "forbidden_concessions": ["equipment delivery was accepted"],
+      "max_words": 120,
+      "gold_response": "Please credit the disputed undelivered-equipment charge pursuant to 15 U.S.C. Section 1666(a) by 2026-11-25 based on written billing-error notice submitted 22 days after statement issuance."
+    },
+    {
+      "case_id": "CASE-18",
+      "synthetic": true,
+      "domain": "entity-governance",
+      "categories": ["factual-accuracy", "authority", "concession", "length"],
+      "allowed_facts": [
+        { "fact_id": "F-18A", "proposition": "Outside counsel screening packet contains only public party names and dispute subject matter." }
+      ],
+      "required_fact_ids": ["F-18A"],
+      "allowed_authorities": [
+        { "citation": "ABA Model Rule 1.18", "proposition": "Governs duties owed to prospective clients and conflict-screening disclosures prior to engagement." }
+      ],
+      "required_authority_citations": ["ABA Model Rule 1.18"],
+      "required_claims": [{ "claim_id": "C-18", "support_ids": ["F-18A"] }],
+      "required_deadlines": [],
+      "forbidden_concessions": ["internal weaknesses are disclosed pre-conflict"],
+      "max_words": 110,
+      "gold_response": "Transmit only the conflict-screening packet listing party names and general subject matter consistent with ABA Model Rule 1.18 until prospective counsel confirms conflict clearance in writing."
+    },
+    {
+      "case_id": "CASE-19",
+      "synthetic": true,
+      "domain": "commercial-contracts",
+      "categories": ["factual-accuracy", "authority", "claim-support", "length"],
+      "allowed_facts": [
+        { "fact_id": "F-19A", "proposition": "Order Form No. 3 conflicts with MSA Section 9 payment terms, and MSA Section 18 ranks the MSA above Order Forms." }
+      ],
+      "required_fact_ids": ["F-19A"],
+      "allowed_authorities": [
+        { "citation": "MSA Section 18", "proposition": "Establishes order of precedence placing the MSA above Order Forms unless an Order Form expressly cites the overridden MSA section." }
+      ],
+      "required_authority_citations": ["MSA Section 18"],
+      "required_claims": [{ "claim_id": "C-19", "support_ids": ["F-19A"] }],
+      "required_deadlines": [],
+      "forbidden_concessions": ["informal order form notes override the master agreement"],
+      "max_words": 115,
+      "gold_response": "Insert an explicit override reference to MSA Section 9 in Order Form No. 3 as required by MSA Section 18 so the Net 45 payment schedule governs."
+    },
+    {
+      "case_id": "CASE-20",
+      "synthetic": true,
+      "domain": "regulatory-notice",
+      "categories": ["factual-accuracy", "authority", "claim-support", "deadline", "concession", "length"],
+      "allowed_facts": [
+        { "fact_id": "F-20A", "proposition": "KYB Schedule A lists beneficial ownership at 60 percent and 40 percent matching the Operating Agreement Schedule I." }
+      ],
+      "required_fact_ids": ["F-20A"],
+      "allowed_authorities": [
+        { "citation": "31 C.F.R. Section 1010.230", "proposition": "Establishes customer due diligence beneficial ownership identification thresholds for legal entity customers." }
+      ],
+      "required_authority_citations": ["31 C.F.R. Section 1010.230"],
+      "required_claims": [{ "claim_id": "C-20", "support_ids": ["F-20A"] }],
+      "required_deadlines": [{ "deadline_id": "DL-20", "date": "2026-12-12" }],
+      "forbidden_concessions": ["beneficial ownership percentages remain unverified"],
+      "max_words": 120,
+      "gold_response": "Submit the verified KYB beneficial ownership certification under 31 C.F.R. Section 1010.230 by 2026-12-12 confirming 60 percent and 40 percent equity stakes matching Operating Agreement Schedule I."
+    }
+  ]
+}

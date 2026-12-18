@@ -1,0 +1,61 @@
+{
+  "schema_version": "2.1",
+  "regime_slug": "us-consumer-finance",
+  "last_verified": "2026-12-17",
+  "sources": [
+    {
+      "source_id": "CF-SRC-01",
+      "citation": "15 U.S.C. §§ 1681–1681x (Fair Credit Reporting Act)",
+      "regulator_codification": "12 C.F.R. Part 1022 (Regulation V)",
+      "verification_tier": 1,
+      "official_urls": [
+        "https://uscode.house.gov/view.xhtml?path=/prelim@title15/chapter41/subchapter3&edition=prelim",
+        "https://www.ecfr.gov/current/title-12/chapter-X/part-1022"
+      ],
+      "last_verified": "2026-12-17"
+    },
+    {
+      "source_id": "CF-SRC-02",
+      "citation": "15 U.S.C. §§ 1601–1667f (Truth in Lending Act / Fair Credit Billing Act §§ 1666–1666j)",
+      "regulator_codification": "12 C.F.R. Part 1026 (Regulation Z, § 1026.13)",
+      "verification_tier": 1,
+      "official_urls": [
+        "https://uscode.house.gov/view.xhtml?path=/prelim@title15/chapter41/subchapter1&edition=prelim",
+        "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/subpart-B/section-1026.13"
+      ],
+      "last_verified": "2026-12-17"
+    },
+    {
+      "source_id": "CF-SRC-03",
+      "citation": "15 U.S.C. §§ 1693–1693r (Electronic Fund Transfer Act)",
+      "regulator_codification": "12 C.F.R. Part 1005 (Regulation E, §§ 1005.6, 1005.11)",
+      "verification_tier": 1,
+      "official_urls": [
+        "https://uscode.house.gov/view.xhtml?path=/prelim@title15/chapter41/subchapter6&edition=prelim",
+        "https://www.ecfr.gov/current/title-12/chapter-X/part-1005"
+      ],
+      "last_verified": "2026-12-17"
+    },
+    {
+      "source_id": "CF-SRC-04",
+      "citation": "15 U.S.C. §§ 1692–1692p (Fair Debt Collection Practices Act)",
+      "regulator_codification": "12 C.F.R. Part 1006 (Regulation F)",
+      "verification_tier": 1,
+      "official_urls": [
+        "https://uscode.house.gov/view.xhtml?path=/prelim@title15/chapter41/subchapter5&edition=prelim",
+        "https://www.ecfr.gov/current/title-12/chapter-X/part-1006"
+      ],
+      "last_verified": "2026-12-17"
+    },
+    {
+      "source_id": "CF-SRC-05",
+      "citation": "12 U.S.C. §§ 5531, 5536 (Consumer Financial Protection Act UDAAP) & 15 U.S.C. § 45(a) (FTC Act § 5)",
+      "regulator_codification": "CFPB Supervision and Examination Manual — UDAAP",
+      "verification_tier": 1,
+      "official_urls": [
+        "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title12-section5531&num=0&edition=prelim"
+      ],
+      "last_verified": "2026-12-17"
+    }
+  ]
+}

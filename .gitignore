@@ -1,0 +1,20 @@
+# Dependencies & runtime caches
+node_modules/
+.DS_Store
+*.log
+*.tmp
+.omc/
+.playwright-mcp/
+.ruff_cache/
+__pycache__/
+
+# Local Principal & Entity Seeding (PRIVATE — never commit live profile files)
+profile/*
+!profile/README.md
+!profile/_template/
+!profile/_template/**
+
+# Matter Workspaces (PRIVATE — never commit live matters, case_files, receipts, or deliverables)
+matters/*
+!matters/_template/
+!matters/_template/**

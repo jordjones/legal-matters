@@ -1,0 +1,62 @@
+{
+  "schema_version": "2.1",
+  "updated_at": "2026-12-17",
+  "staleness_days": 180,
+  "regimes": [
+    {
+      "slug": "us-consumer-finance",
+      "title": "U.S. Federal Consumer Financial Protection & Account Dispute Regimes",
+      "scope": "Federal credit reporting (FCRA/Reg V), billing error resolution (TILA/FCBA/Reg Z), electronic fund transfers (EFTA/Reg E), third-party debt collection (FDCPA/Reg F), and UDAAP supervisory enforcement.",
+      "last_verified": "2026-12-17",
+      "staleness_days": 180,
+      "files": [
+        "references/regimes/us-consumer-finance/statute_map.md",
+        "references/regimes/us-consumer-finance/sources_manifest.json",
+        "references/regimes/us-consumer-finance/verified_records.json"
+      ],
+      "primary_sources": [
+        "15 U.S.C. § 1681 et seq. (FCRA) & 12 C.F.R. Part 1022 (Reg V)",
+        "15 U.S.C. §§ 1601, 1666–1666j (TILA/FCBA) & 12 C.F.R. Part 1026 (Reg Z)",
+        "15 U.S.C. § 1693 et seq. (EFTA) & 12 C.F.R. Part 1005 (Reg E)",
+        "15 U.S.C. § 1692 et seq. (FDCPA) & 12 C.F.R. Part 1006 (Reg F)",
+        "12 U.S.C. §§ 5531, 5536 (CFPA UDAAP) & 15 U.S.C. § 45(a) (FTC Act)"
+      ]
+    },
+    {
+      "slug": "us-commercial-contracts",
+      "title": "U.S. Commercial Contracts, UCC Article 2 & Transactional Risk Allocation",
+      "scope": "B2B commercial agreements, UCC Article 2 vs. common-law services rules, notice/cure mechanics, liability caps, indemnity traps, background IP protection, auto-renewal, dispute forums, and MSCD single-obligation drafting.",
+      "last_verified": "2026-12-17",
+      "staleness_days": 180,
+      "files": [
+        "references/regimes/us-commercial-contracts/statute_map.md",
+        "references/regimes/us-commercial-contracts/clause_risk_matrix.md",
+        "references/regimes/us-commercial-contracts/sources_manifest.json"
+      ],
+      "primary_sources": [
+        "Uniform Commercial Code Article 2 (§§ 2-102, 2-207, 2-209, 2-313..2-316, 2-601..2-615, 2-714..2-725)",
+        "Restatement (Second) of Contracts (§§ 205, 224..229, 235..243, 251, 347..356)",
+        "9 U.S.C. §§ 1–16 (Federal Arbitration Act)",
+        "Manual of Style for Contract Drafting (MSCD) single-obligation & defined-term standards"
+      ]
+    },
+    {
+      "slug": "us-entity-governance",
+      "title": "U.S. Corporate & LLC Entity Governance, Fiduciary Hygiene & Standing Filings",
+      "scope": "LLC and corporate good standing, registered agent continuity, fiduciary duty & corporate-veil hygiene, written consents and board/member resolutions, intercompany agreements, and annual statutory compliance calendars.",
+      "last_verified": "2026-12-17",
+      "staleness_days": 180,
+      "files": [
+        "references/regimes/us-entity-governance/statute_map.md",
+        "references/regimes/us-entity-governance/compliance_calendar_template.md",
+        "references/regimes/us-entity-governance/sources_manifest.json"
+      ],
+      "primary_sources": [
+        "8 Del. C. §§ 102(b)(7), 131–136, 141, 144, 220, 228, 371–385 (DGCL)",
+        "6 Del. C. §§ 18-104, 18-108, 18-201..18-216, 18-302, 18-305, 18-402, 18-404, 18-901..18-912, 18-1101 (DLLCA)",
+        "Revised Uniform Limited Liability Company Act (RULLCA §§ 111–115, 407–409)",
+        "Model Business Corporation Act (MBCA §§ 7.04, 8.30–8.31, 8.60–8.63, 16.01–16.02)"
+      ]
+    }
+  ]
+}

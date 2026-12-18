@@ -1,0 +1,31 @@
+{
+  "name": "legal-matters-engine",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Domain-generalized multi-agent legal engine for business matters, contracts, forms, compliance, and bilateral adversarial disputes",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "doctor": "node scripts/doctor.js",
+    "ingest": "node scripts/ingest.js",
+    "ledger": "node scripts/legal_evidence_ledger.js",
+    "memory:promote": "node scripts/promote-memory.js",
+    "sync:surfaces": "node scripts/sync-surfaces.js",
+    "sync:check": "node scripts/sync-surfaces.js --check",
+    "lint:repo": "node scripts/lint-repo.js",
+    "eval:quality": "node scripts/evaluate_legal_quality.js",
+    "generate": "node lib/generate.js",
+    "generate:pleading": "node lib/generate-court-pleading.js",
+    "inspect": "node lib/inspect.js",
+    "style-gate": "node lib/style-gate.js",
+    "test": "node --test scripts/tests/*.test.js"
+  },
+  "dependencies": {
+    "@pdf-lib/fontkit": "^1.1.1",
+    "docx": "^9.0.0",
+    "jszip": "^3.10.1",
+    "pdf-lib": "^1.17.1"
+  }
+}

@@ -1,0 +1,85 @@
+schema_version: "2.1"
+kind: bilateral_workflow
+id: WF7
+name: submission-and-handoff
+tier: 3
+description: "Assemble multi-document filing packets, transaction closing binders, or privilege-segregated outside-counsel transfer dossiers enforcing Zero Representation Drift across all sibling artifacts, exhibits, and standing records."
+requires_matter: true
+prepare_and_hold: true
+receipt_required: true
+aliases:
+  - submission-package
+  - counsel-handoff
+modes:
+  - filing-bundle
+  - closing-bundle
+  - counsel-handoff
+default_mode: filing-bundle
+roster:
+  starters:
+    - librarian
+    - torres
+    - vasquez
+    - okafor
+    - thornton
+    - reeves
+  bench_substitutes:
+    vasquez:
+      - nadia-al-mansoor
+      - arthur-vance
+    thornton:
+      - arthur-vance
+    reeves:
+      - claire-donovan
+    torres:
+      - kenji-takahashi
+memory_hooks:
+  reads:
+    - profile/principal.md
+    - profile/jurisdictions.yaml
+    - matters/<matter>/matter_state.md
+    - matters/<matter>/evidence-ledger.json
+    - matters/<matter>/references/authorities_brief.md
+    - matters/<matter>/memory/fact_ledger_summary.md
+    - matters/<matter>/memory/debate_log.md
+  writes:
+    - matters/<matter>/memory/debate_log.md
+    - matters/<matter>/memory/agent_notes.md
+    - matters/<matter>/memory/review_queue.md
+stages:
+  - node_id: WF7_SCOPE
+    seats: [torres, librarian]
+    cold_read: false
+    sees: [matter_state, evidence_ledger, drafts_and_outputs, final_production]
+    outputs: [bundle_manifest_and_quarantine_list]
+  - node_id: WF7_REPLOCK
+    seats: [librarian, okafor]
+    cold_read: false
+    veto_seats: [okafor]
+    cli_gates: [scripts/legal_evidence_ledger.js]
+    sees: [bundle_manifest_and_quarantine_list, profile, standing_docs, final_production, evidence_ledger]
+    outputs: [canonical_representation_lock_table]
+  - node_id: WF7_BUILD
+    seats: [vasquez, librarian, reeves]
+    cold_read: false
+    cli_gates: [lib/style-gate.js]
+    sees: [bundle_manifest_and_quarantine_list, canonical_representation_lock_table, evidence_ledger, exhibit_protocol, legal_writing_standard]
+    outputs: [assembled_sibling_documents_and_exhibits]
+  - node_id: WF7_PARITY
+    seats: [librarian, vasquez]
+    cold_read: false
+    cli_gates: [scripts/legal_evidence_ledger.js]
+    sees: [assembled_sibling_documents_and_exhibits, canonical_representation_lock_table, evidence_ledger]
+    outputs: [cross_document_parity_report]
+  - node_id: WF7_GATE
+    seats: [okafor, thornton]
+    cold_read: true
+    veto_seats: [okafor]
+    sees: [assembled_sibling_documents_and_exhibits, cross_document_parity_report, evidence_ledger, quality_standards]
+    outputs: [privilege_split_and_anti_spin_clearance]
+  - node_id: WF7_BUNDLE
+    seats: [librarian, torres]
+    cold_read: false
+    cli_gates: [lib/generate-package.js, lib/inspect.js]
+    sees: [assembled_sibling_documents_and_exhibits, privilege_split_and_anti_spin_clearance]
+    outputs: [candidate_bundle_and_transmittal_checklist]

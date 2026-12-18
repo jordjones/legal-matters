@@ -1,0 +1,65 @@
+schema_version: "2.1"
+kind: bilateral_workflow
+id: WF4
+name: adversarial-moot
+tier: 2
+description: "Standalone cold-read red-team moot court, deal-desk pushback, or regulatory examination simulation using the three-seat Opposing Panel plus Thornton/Vance with predicted-move logging."
+requires_matter: false
+prepare_and_hold: true
+receipt_required: true
+aliases:
+  - adversarial-review
+  - defense-sim
+modes:
+  - trio
+  - single
+default_mode: trio
+roster:
+  starters:
+    - thornton
+    - vasquez
+    - okafor
+    - torres
+    - librarian
+  bench_substitutes:
+    thornton:
+      - arthur-vance
+    vasquez:
+      - nadia-al-mansoor
+      - arthur-vance
+    torres:
+      - kenji-takahashi
+memory_hooks:
+  reads:
+    - matters/<matter>/matter_state.md
+    - matters/<matter>/evidence-ledger.json
+    - matters/<matter>/memory/counterparty_profile.md
+    - memory/adversarial-library.md
+  writes:
+    - matters/<matter>/memory/adversarial_predictions.json
+    - matters/<matter>/memory/debate_log.md
+    - matters/<matter>/memory/agent_notes.md
+    - matters/<matter>/memory/review_queue.md
+stages:
+  - node_id: WF4_R1
+    seats: [thornton, procedural-gatekeeper, merits-skeptic, institutional-pragmatist]
+    cold_read: true
+    sees: [target_draft, evidence_ledger, verified_authorities]
+    outputs: [round1_cold_attack_briefs]
+  - node_id: WF4_R2
+    seats: [vasquez, okafor, torres]
+    cold_read: false
+    veto_seats: [okafor]
+    sees: [target_draft, round1_cold_attack_briefs, evidence_ledger, verified_authorities]
+    outputs: [round2_rebuttal_and_concession_blocks]
+  - node_id: WF4_R3
+    seats: [thornton, procedural-gatekeeper, merits-skeptic, institutional-pragmatist]
+    cold_read: true
+    sees: [target_draft, round2_rebuttal_and_concession_blocks, evidence_ledger, verified_authorities]
+    outputs: [round3_sur_reply_and_surviving_hits]
+  - node_id: WF4_SYNTH
+    seats: [torres, vasquez, okafor, librarian]
+    cold_read: false
+    veto_seats: [okafor]
+    sees: [round1_cold_attack_briefs, round2_rebuttal_and_concession_blocks, round3_sur_reply_and_surviving_hits, evidence_ledger]
+    outputs: [vulnerability_ranking_and_predictions_json]

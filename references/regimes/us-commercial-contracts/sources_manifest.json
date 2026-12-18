@@ -1,0 +1,37 @@
+{
+  "schema_version": "2.1",
+  "regime_slug": "us-commercial-contracts",
+  "last_verified": "2026-12-17",
+  "sources": [
+    {
+      "source_id": "CC-SRC-01",
+      "citation": "Uniform Commercial Code Article 2 — Sales (§§ 2-102, 2-207, 2-209, 2-313..2-316, 2-508, 2-601..2-615, 2-714..2-725)",
+      "regulator_codification": "ALI / Uniform Law Commission Official Text (verify state statutory enactment per profile/jurisdictions.yaml)",
+      "verification_tier": 1,
+      "official_urls": [
+        "https://www.uniformlaws.org/acts/ucc"
+      ],
+      "last_verified": "2026-12-17"
+    },
+    {
+      "source_id": "CC-SRC-02",
+      "citation": "Restatement (Second) of Contracts (§§ 58–59, 73, 89, 205, 224–229, 235–243, 251, 347–356)",
+      "regulator_codification": "American Law Institute common-law contract baseline (verify controlling state appellate precedent)",
+      "verification_tier": 2,
+      "official_urls": [
+        "https://www.ali.org/publications/show/contracts/"
+      ],
+      "last_verified": "2026-12-17"
+    },
+    {
+      "source_id": "CC-SRC-03",
+      "citation": "9 U.S.C. §§ 1–16 (Federal Arbitration Act)",
+      "regulator_codification": "U.S. Code Title 9, Chapter 1",
+      "verification_tier": 1,
+      "official_urls": [
+        "https://uscode.house.gov/view.xhtml?path=/prelim@title9/chapter1&edition=prelim"
+      ],
+      "last_verified": "2026-12-17"
+    }
+  ]
+}

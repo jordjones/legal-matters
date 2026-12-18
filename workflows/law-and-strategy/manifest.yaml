@@ -1,0 +1,84 @@
+schema_version: "2.1"
+kind: bilateral_workflow
+id: WF3
+name: law-and-strategy
+tier: 2
+description: "Full bilateral matter intake, pertinent primary-law discovery and verification, strategic escalation path modeling, three-phase adversarial debate, and strategy memo or regime-pack compilation."
+requires_matter: false
+prepare_and_hold: true
+receipt_required: true
+aliases:
+  - strategize
+  - next-steps
+modes:
+  - campaign
+  - next-steps
+  - compliance
+default_mode: campaign
+roster:
+  starters:
+    - sleuth
+    - librarian
+    - vasquez
+    - torres
+    - chen
+    - thornton
+    - okafor
+  bench_substitutes:
+    vasquez:
+      - nadia-al-mansoor
+      - arthur-vance
+    sleuth:
+      - kenji-takahashi
+    torres:
+      - kenji-takahashi
+    thornton:
+      - arthur-vance
+    chen:
+      - claire-donovan
+      - nadia-al-mansoor
+memory_hooks:
+  reads:
+    - profile/principal.md
+    - profile/jurisdictions.yaml
+    - references/REGISTRY.json
+    - matters/<matter>/matter_state.md
+    - matters/<matter>/evidence-ledger.json
+    - memory/persona-heuristics.md
+    - memory/adversarial-library.md
+  writes:
+    - matters/<matter>/references/authorities_brief.md
+    - matters/<matter>/memory/debate_log.md
+    - matters/<matter>/memory/counterparty_profile.md
+    - matters/<matter>/memory/agent_notes.md
+    - matters/<matter>/memory/review_queue.md
+stages:
+  - node_id: WF3_DISC
+    seats: [sleuth, vasquez, librarian]
+    cold_read: false
+    sees: [matter_state, profile_jurisdictions, evidence_ledger, regime_registry]
+    outputs: [candidate_authorities_and_osint]
+  - node_id: WF3_VERIFY
+    seats: [librarian, vasquez]
+    cold_read: false
+    cli_gates: [scripts/legal_evidence_ledger.js]
+    sees: [candidate_authorities_and_osint, evidence_ledger, regime_registry]
+    outputs: [verified_bilateral_authority_matrix]
+  - node_id: WF3_PATHS
+    seats: [torres, vasquez, chen]
+    cold_read: false
+    sees: [matter_state, verified_bilateral_authority_matrix, evidence_ledger, profile]
+    outputs: [escalation_paths_and_centerpiece]
+  - node_id: WF3_DEBATE
+    seats: [thornton, okafor, vasquez, torres]
+    cold_read: true
+    veto_seats: [okafor]
+    sees: [escalation_paths_and_centerpiece, verified_bilateral_authority_matrix, evidence_ledger]
+    outputs: [phase_abc_deliberation_ruling]
+  - node_id: WF3_MEMO
+    seats: [torres, vasquez, okafor, librarian]
+    cold_read: false
+    veto_seats: [okafor]
+    cli_gates: [lib/style-gate.js]
+    sees: [phase_abc_deliberation_ruling, verified_bilateral_authority_matrix, evidence_ledger, legal_writing_standard]
+    outputs: [candidate_strategy_memo_or_regime_pack]

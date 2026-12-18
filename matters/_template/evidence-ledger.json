@@ -1,0 +1,12 @@
+{
+  "schema_version": 2,
+  "matter_id": "_template",
+  "sources": [],
+  "locators": [],
+  "facts": [],
+  "claims": [],
+  "authorities": [],
+  "evidence_edges": [],
+  "output_claims": [],
+  "review_events": []
+}

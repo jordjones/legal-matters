@@ -1,0 +1,72 @@
+schema_version: "2.1"
+kind: bilateral_workflow
+id: WF6
+name: response-and-recalibration
+tier: 2
+description: "Ingest an inbound counterparty response, statutory cure expiry, or silence event, diff bilateral concessions and traps, score prior adversarial_predictions.json accuracy, and route the next escalation or settlement move."
+requires_matter: true
+prepare_and_hold: true
+receipt_required: true
+aliases:
+  - recalibrate
+modes:
+  - response
+  - silence
+  - cure-closeout
+default_mode: response
+roster:
+  starters:
+    - librarian
+    - vasquez
+    - thornton
+    - okafor
+    - torres
+    - sleuth
+  bench_substitutes:
+    vasquez:
+      - nadia-al-mansoor
+      - arthur-vance
+    thornton:
+      - arthur-vance
+    torres:
+      - kenji-takahashi
+    sleuth:
+      - kenji-takahashi
+memory_hooks:
+  reads:
+    - matters/<matter>/matter_state.md
+    - matters/<matter>/evidence-ledger.json
+    - matters/<matter>/memory/adversarial_predictions.json
+    - matters/<matter>/memory/counterparty_profile.md
+    - memory/adversarial-library.md
+  writes:
+    - matters/<matter>/matter_state.md
+    - matters/<matter>/memory/adversarial_predictions.json
+    - matters/<matter>/memory/counterparty_profile.md
+    - matters/<matter>/memory/debate_log.md
+    - matters/<matter>/memory/agent_notes.md
+    - matters/<matter>/memory/review_queue.md
+stages:
+  - node_id: WF6_DIFF
+    seats: [librarian, vasquez]
+    cold_read: false
+    cli_gates: [scripts/ingest.js, scripts/legal_evidence_ledger.js]
+    sees: [inbound_response_or_clock_expiry, final_production, evidence_ledger, matter_state]
+    outputs: [bilateral_claim_and_fact_delta]
+  - node_id: WF6_CALIBRATE
+    seats: [thornton, librarian]
+    cold_read: true
+    sees: [inbound_response_or_clock_expiry, bilateral_claim_and_fact_delta, adversarial_predictions]
+    outputs: [prediction_scorecard_and_blindspots]
+  - node_id: WF6_GATE
+    seats: [okafor, vasquez]
+    cold_read: true
+    veto_seats: [okafor]
+    sees: [inbound_response_or_clock_expiry, bilateral_claim_and_fact_delta, quality_standards]
+    outputs: [settlement_release_and_accord_trap_audit]
+  - node_id: WF6_DECIDE
+    seats: [torres, vasquez, okafor]
+    cold_read: false
+    veto_seats: [okafor]
+    sees: [bilateral_claim_and_fact_delta, prediction_scorecard_and_blindspots, settlement_release_and_accord_trap_audit, matter_state]
+    outputs: [recalibrated_matter_state_and_next_action]

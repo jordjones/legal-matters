@@ -1,0 +1,22 @@
+schema_version: "2.1"
+last_updated: "2026-12-17"
+principal_residence:
+  country: "US"
+  state_or_province: "[PROFILE GAP: residence_state]"
+  county_or_locality: "[PROFILE GAP: residence_locality]"
+entity_domiciles:
+  - entity_slug: "example-entity-llc"
+    formation_jurisdiction: "US-DE"
+    foreign_qualifications:
+      - "[PROFILE GAP: operating_state]"
+contract_preferences:
+  preferred_governing_law: "US-DE"
+  acceptable_fallback_laws:
+    - "US-NY"
+  preferred_forum: "State or federal courts sitting in Wilmington, Delaware"
+  arbitration_posture: "Litigation preferred unless bilateral commercial arbitration under AAA Commercial Rules in neutral venue with injunctive-relief carve-out"
+active_regimes:
+  - "us-commercial-contracts"
+  - "us-entity-governance"
+  - "us-consumer-finance"
+industry_overlays: []

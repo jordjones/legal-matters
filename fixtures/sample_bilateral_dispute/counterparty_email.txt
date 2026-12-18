@@ -1,0 +1,9 @@
+From: Morgan Blake, VP Delivery <delivery@northstardata.example>
+To: Procurement Desk <legal@apexcloud.example>
+Date: 2026-11-29T14:20:00Z
+Subject: Re: Notice of Termination and Refund Demand — SOW No. 2
+
+We reject your November 28 termination notice and decline to refund the $140,000 Milestone 2 deposit.
+On October 3, 2026, your product manager sent an email asking our engineering lead to evaluate switching single sign-on authentication from SAML 2.0 to OIDC.
+That October 3 inquiry diverted our sprint schedule and waived the October 15 delivery date regardless of whether a formal Change Order was signed under Section 9.3.
+We remain willing to deliver a revised Milestone 2 build in Q1 2027 upon payment of an additional $35,000 change fee.

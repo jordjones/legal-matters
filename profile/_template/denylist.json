@@ -1,0 +1,4 @@
+{
+  "blocked_terms": [],
+  "notes": "Add personal names, company names, account numbers, and matter slugs here so scripts/promote-memory.js blocks accidental leaks into shared references/ or memory/."
+}

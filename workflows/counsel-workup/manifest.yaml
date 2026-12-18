@@ -1,0 +1,79 @@
+schema_version: "2.1"
+kind: bilateral_workflow
+id: WF2
+name: counsel-workup
+tier: 2
+description: "Standard bilateral legal correspondence, contract redline turn, cure notice, or commercial response workup with ledger fact-lock, cold-read adversarial stress test, four-purpose subtraction, and Okafor final veto."
+requires_matter: true
+prepare_and_hold: true
+receipt_required: true
+aliases:
+  - contract-redline
+modes:
+  - correspondence
+  - redline
+  - cure-notice
+default_mode: correspondence
+roster:
+  starters:
+    - librarian
+    - torres
+    - vasquez
+    - chen
+    - principal-voice
+    - thornton
+    - reeves
+    - okafor
+  bench_substitutes:
+    vasquez:
+      - nadia-al-mansoor
+      - arthur-vance
+    chen:
+      - claire-donovan
+      - nadia-al-mansoor
+    principal-voice:
+      - claire-donovan
+    reeves:
+      - claire-donovan
+    thornton:
+      - arthur-vance
+    torres:
+      - kenji-takahashi
+memory_hooks:
+  reads:
+    - profile/principal.md
+    - profile/voice/voice_profile.md
+    - matters/<matter>/matter_state.md
+    - matters/<matter>/evidence-ledger.json
+    - matters/<matter>/memory/agent_notes.md
+    - memory/persona-heuristics.md
+  writes:
+    - matters/<matter>/memory/debate_log.md
+    - matters/<matter>/memory/agent_notes.md
+    - matters/<matter>/memory/fact_ledger_summary.md
+    - matters/<matter>/memory/review_queue.md
+stages:
+  - node_id: WF2_FACTLOCK
+    seats: [librarian, torres, vasquez]
+    cold_read: false
+    cli_gates: [scripts/legal_evidence_ledger.js]
+    sees: [matter_state, evidence_ledger, profile, regime_authorities]
+    outputs: [locked_fact_and_budget_sheet]
+  - node_id: WF2_DRAFT
+    seats: [vasquez, chen, principal-voice]
+    cold_read: false
+    sees: [locked_fact_and_budget_sheet, evidence_ledger, profile_voice, legal_writing_standard]
+    outputs: [working_draft]
+  - node_id: WF2_ADV
+    seats: [thornton, okafor]
+    cold_read: true
+    veto_seats: [okafor]
+    sees: [working_draft, evidence_ledger, regime_authorities, quality_standards]
+    outputs: [cold_read_attack_and_trap_report]
+  - node_id: WF2_FINAL
+    seats: [vasquez, reeves, principal-voice, okafor]
+    cold_read: false
+    veto_seats: [okafor]
+    cli_gates: [lib/style-gate.js, lib/inspect.js]
+    sees: [working_draft, cold_read_attack_and_trap_report, evidence_ledger, legal_writing_standard, quality_standards]
+    outputs: [candidate_deliverable]
