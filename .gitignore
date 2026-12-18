@@ -8,6 +8,10 @@ node_modules/
 .ruff_cache/
 __pycache__/
 
+# Local session continuity (kept off public handover repo)
+WORKLOG.md
+worklog/
+
 # Local Principal & Entity Seeding (PRIVATE — never commit live profile files)
 profile/*
 !profile/README.md

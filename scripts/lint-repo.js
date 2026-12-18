@@ -73,7 +73,14 @@ function parseFrontmatterBlock(raw) {
 function walkRepoFiles(dir, rootDir = dir, out = []) {
   const entries = fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name));
   for (const e of entries) {
-    if (e.name === ".git" || e.name === "node_modules" || e.name === ".DS_Store") continue;
+    if (
+      e.name === ".git" ||
+      e.name === "node_modules" ||
+      e.name === ".DS_Store" ||
+      (dir === rootDir && (e.name === "WORKLOG.md" || e.name === "worklog"))
+    ) {
+      continue;
+    }
     const full = path.join(dir, e.name);
     if (e.isDirectory()) {
       walkRepoFiles(full, rootDir, out);
